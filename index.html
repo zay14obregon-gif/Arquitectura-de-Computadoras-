@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de Cómputo — Guía Visual Interactiva</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">⚡ ARQUITECTURA DE CÓMPUTO</div>
+
+    <nav class="nav-unidades" aria-label="Unidades">
+      <button type="button" class="nav-btn activo" data-ir-unidad="unidad1">Página 1 · Unidad 1</button>
+      <button type="button" class="nav-btn" data-ir-unidad="unidad2">Página 2 · Unidad 2</button>
+      <button type="button" class="nav-btn" data-ir-unidad="unidad3">Página 3 · Unidad 3</button>
+      <button type="button" class="nav-btn" data-ir-unidad="unidad4">Página 4 · Unidad 4</button>
+      <button type="button" class="nav-btn" data-ir-unidad="unidad5">Página 5 · Tareas</button>
+    </nav>
+
+    <button type="button" id="btnTema" class="btn-oscuro">🌙 Modo oscuro</button>
+  </header>
+
+  <div class="buscador-barra">
+    <div class="buscador-wrap">
+      <input
+        type="text"
+        id="buscadorGlobal"
+        placeholder="🔍 Busca cualquier tema (ej. Von Neumann, caché, DMA, Fetch, chipset, SIMD, NUMA)..."
+      />
+      <div id="resultadosBusqueda" class="resultados-box"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 1: UNIDAD 1 ==================== -->
+  <section id="unidad1" class="pagina-unidad activa" data-titulo-unidad="Unidad 1">
+    <div class="banner-unidad">
+      <div>
+        <span class="banner-tag">PÁGINA 1 DE 5 · UNIDAD 1</span>
+        <h1>Arquitecturas de Cómputo</h1>
+        <p>Modelos históricos y modernos, análisis de componentes internos, jerarquía de memoria, entrada/salida, buses e interrupciones.</p>
+      </div>
+      <div class="ilustracion-box">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="18" width="76" height="44" rx="8" fill="#ffffff" fill-opacity="0.92"/>
+          <text x="48" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">CPU / ALU</text>
+          <text x="48" y="52" text-anchor="middle" font-size="8" fill="#475569">Registros + UC</text>
+
+          <rect x="104" y="18" width="72" height="44" rx="8" fill="#fef08a"/>
+          <text x="140" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#854d0e">CACHÉ</text>
+          <text x="140" y="52" text-anchor="middle" font-size="8" fill="#713f12">L1 · L2 · L3</text>
+
+          <rect x="194" y="18" width="76" height="44" rx="8" fill="#bbf7d0"/>
+          <text x="232" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">MEMORIA</text>
+          <text x="232" y="52" text-anchor="middle" font-size="8" fill="#14532d">RAM Principal</text>
+
+          <rect x="10" y="84" width="260" height="28" rx="7" fill="#fbcfe8"/>
+          <text x="140" y="102" text-anchor="middle" font-size="10" font-weight="bold" fill="#9d174d">BUSES (Datos · Direcciones · Control) + E/S &amp; DMA</text>
+
+          <line x1="86" y1="40" x2="104" y2="40" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="176" y1="40" x2="194" y2="40" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="140" y1="62" x2="140" y2="84" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="barra-acciones">
+      <span>Haz clic en cada tarjeta para desplegar su explicación detallada.</span>
+      <button type="button" class="btn-expandir-todo">Expandir todos los temas</button>
+    </div>
+
+    <article class="tarjeta-tema abierta">
+      <button type="button" class="acordeon-btn">
+        <h3>1.1 Modelos de arquitecturas de cómputo (Clásicas, Segmentadas y Multiprocesamiento)</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p>Un modelo de arquitectura define cómo se organizan los elementos de cómputo y cómo fluyen las instrucciones y los datos para resolver tareas.</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1.1.1 Arquitecturas clásicas</h4>
+            <ul>
+              <li><strong>Von Neumann:</strong> Comparte una misma memoria y bus para instrucciones y datos. Es económica y flexible, pero sufre el <em>cuello de botella de Von Neumann</em> cuando CPU y memoria intercambian datos intensivamente.</li>
+              <li><strong>Harvard:</strong> Separa físicamente la memoria y los buses de instrucciones y datos. Permite leer una instrucción y un dato al mismo tiempo; muy común en microcontroladores y DSP.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>1.1.2 Arquitecturas segmentadas (Pipeline)</h4>
+            <p>Divide la ejecución de una instrucción en varias etapas independientes (buscar, decodificar, ejecutar, escribir) para procesar distintas instrucciones en paralelo, como una línea de montaje industrial.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.1.3 Arquitecturas de multiprocesamiento</h4>
+            <p>Incorporan dos o más procesadores o núcleos que cooperan en un mismo sistema. Pueden ser <strong>SMP</strong> (simétricos, todos acceden igual a memoria y SO) o <strong>AMP</strong> (asimétricos, roles diferenciados).</p>
+          </div>
+        </div>
+        <div class="nota-clave"><strong>💡 Clave de examen:</strong> La diferencia central entre Von Neumann y Harvard está en si comparten o separan el camino hacia memoria de datos y de instrucciones.</div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>1.2.1 Análisis de los componentes: CPU, ALU, Registros y Buses</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1.2.1.1 Unidad Central de Procesamiento (CPU)</h4>
+            <p>Interpreta instrucciones de programa y dirige las operaciones del sistema. Está formada principalmente por la Unidad de Control, la ALU y el banco de registros.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.1.2 Unidad Aritmético Lógica (ALU)</h4>
+            <p>Ejecuta operaciones aritméticas (suma, resta, multiplicación, división/desplazamientos) y lógicas (AND, OR, XOR, NOT, comparaciones) sobre operandos binarios.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.1.3 Registros</h4>
+            <p>Pequeñas celdas de memoria integradas en el chip de la CPU. Son las más rápidas de todo el sistema y guardan datos temporales, direcciones e instrucciones activas.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.1.4 Buses internos</h4>
+            <p>Conjunto de líneas conductivas internas que conectan los registros, la ALU y la Unidad de Control para transferir bits de forma sincronizada.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>1.2.2 Memoria (Conceptos básicos, Memoria principal y Memoria caché)</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1.2.2.1 Conceptos básicos del manejo de memoria</h4>
+            <p>La memoria se organiza en jerarquía: mientras más cerca está de la CPU, es más rápida y costosa por bit, pero de menor capacidad. Aprovecha el <em>principio de localidad</em> (temporal y espacial).</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.2.2 Memoria principal (RAM)</h4>
+            <p>Almacena de forma volátil las instrucciones y datos de los programas en ejecución. Permite acceso directo por dirección y es mucho más rápida que el almacenamiento secundario (SSD/HDD).</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.2.3 Memoria caché</h4>
+            <p>Memoria ultrarrápida (usualmente SRAM) colocada entre la CPU y la RAM para reducir tiempos de espera. Suele dividirse en niveles <strong>L1</strong> (más rápida y pequeña, por núcleo), <strong>L2</strong> y <strong>L3</strong> (compartida).</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>1.2.3 Manejo de Entrada/Salida (Módulos, Programada, Interrupciones, DMA y Canales)</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1.2.3.1 Módulos de E/S</h4>
+            <p>Actúan como intermediarios entre el bus del sistema y los dispositivos externos, compensando diferencias de velocidad, formatos de datos y señales eléctricas.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.3.2 Entrada / salida programada</h4>
+            <p>La CPU envía una orden y consulta repetidamente el estado del dispositivo (<em>polling</em>) hasta que esté listo. Sencilla, pero desperdicia tiempo de CPU.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.3.3 E/S mediante interrupciones</h4>
+            <p>La CPU inicia la operación y continúa con otras tareas; cuando el dispositivo termina o requiere atención, envía una señal de interrupción.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.3.4 Acceso directo a memoria (DMA)</h4>
+            <p>Un controlador DMA transfiere bloques grandes de datos directamente entre un periférico y la memoria RAM sin que la CPU intervenga en cada palabra transferida.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.3.5 Canales y procesadores de E/S</h4>
+            <p>Unidades especializadas (comunes en servidores y mainframes) que ejecutan programas propios de E/S para descargar por completo a la CPU principal.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>1.2.4 Buses (Tipos, Estructura y Jerarquía) y 1.2.5 Interrupciones</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1.2.4.1 Tipos de buses</h4>
+            <ul>
+              <li><strong>Bus de datos:</strong> Transporta los datos reales (su ancho en bits influye en el rendimiento).</li>
+              <li><strong>Bus de direcciones:</strong> Indica la dirección de memoria o puerto de E/S involucrado.</li>
+              <li><strong>Bus de control:</strong> Lleva señales de lectura, escritura, reloj y sincronización.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.4.2 Estructura y 1.2.4.3 Jerarquía de buses</h4>
+            <p>Los sistemas modernos separan buses de alta velocidad (cerca de CPU y RAM/GPU) de buses de expansión más lentos (PCIe, USB, SATA) mediante puentes o controladores integrados para evitar que un dispositivo lento frene a todo el sistema.</p>
+          </div>
+          <div class="sub-card">
+            <h4>1.2.5 Interrupciones</h4>
+            <p>Evento que altera la secuencia normal de ejecución de la CPU para atender una situación prioritaria (error de hardware, temporizador, red, teclado o llamada del sistema), guardando el contexto para regresar después.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="paginacion-inferior">
+      <span></span>
+      <button type="button" class="btn-pagina primario" data-ir-unidad="unidad2">Ir a Página 2 · Unidad 2 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 2: UNIDAD 2 ==================== -->
+  <section id="unidad2" class="pagina-unidad" data-titulo-unidad="Unidad 2">
+    <div class="banner-unidad">
+      <div>
+        <span class="banner-tag">PÁGINA 2 DE 5 · UNIDAD 2</span>
+        <h1>Estructura y Funcionamiento de la CPU</h1>
+        <p>Organización interna del procesador, registros visibles y de control, ciclo de instrucción, direccionamiento y CPUs reales.</p>
+      </div>
+      <div class="ilustracion-box">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="22" width="76" height="86" rx="10" fill="#ffffff" fill-opacity="0.94"/>
+          <text x="50" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">1. FETCH</text>
+          <text x="50" y="70" text-anchor="middle" font-size="8.5" fill="#475569">Lee instrucción</text>
+          <text x="50" y="83" text-anchor="middle" font-size="8.5" fill="#475569">desde RAM (PC)</text>
+
+          <rect x="102" y="22" width="76" height="86" rx="10" fill="#fde68a"/>
+          <text x="140" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">2. DECODE</text>
+          <text x="140" y="70" text-anchor="middle" font-size="8.5" fill="#78350f">Interpreta código</text>
+          <text x="140" y="83" text-anchor="middle" font-size="8.5" fill="#78350f">en Unidad Control</text>
+
+          <rect x="192" y="22" width="76" height="86" rx="10" fill="#a7f3d0"/>
+          <text x="230" y="52" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">3. EXECUTE</text>
+          <text x="230" y="70" text-anchor="middle" font-size="8.5" fill="#064e3b">Opera en ALU /</text>
+          <text x="230" y="83" text-anchor="middle" font-size="8.5" fill="#064e3b">mueve datos</text>
+
+          <polygon points="88,65 102,65 97,60 M102,65 97,70" stroke="#ffffff" stroke-width="2" fill="none"/>
+          <polygon points="178,65 192,65 187,60 M192,65 187,70" stroke="#ffffff" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="barra-acciones">
+      <span>Temas clave del interior del procesador.</span>
+      <button type="button" class="btn-expandir-todo">Expandir todos los temas</button>
+    </div>
+
+    <article class="tarjeta-tema abierta">
+      <button type="button" class="acordeon-btn">
+        <h3>2.1 Organización del procesador</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p>El procesador está estructurado para leer instrucciones, decodificarlas y ejecutarlas de forma continua. Sus bloques principales se comunican mediante rutas internas y señales de control generadas por la Unidad de Control.</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Unidad de Control (UC)</h4>
+            <p>Genera las señales de control que gobiernan la lectura de memoria, el paso de datos entre registros y las operaciones de la ALU.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Ruta de datos (Datapath)</h4>
+            <p>Conjunto de registros, unidades funcionales (ALU, sumadores) y multiplexores/buses por donde circulan los valores procesados.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>2.2 Estructura de registros (Visibles, de control/estado y ejemplos reales)</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>2.2.1 Registros visibles para el usuario</h4>
+            <p>Pueden leerse o modificarse mediante instrucciones de máquina/ensamblador. Incluyen registros de datos (propósito general), de direcciones (punteros, índices, pila) y de condición.</p>
+          </div>
+          <div class="sub-card">
+            <h4>2.2.2 Registros de control y de estados</h4>
+            <ul>
+              <li><strong>PC (Program Counter):</strong> Guarda la dirección de la próxima instrucción.</li>
+              <li><strong>IR (Instruction Register):</strong> Contiene la instrucción actualmente en ejecución.</li>
+              <li><strong>MAR / MBR (MDR):</strong> Direccionan y almacenan temporalmente datos hacia/desde memoria.</li>
+              <li><strong>PSW / Banderas:</strong> Reflejan estados como cero (Z), acarreo (C), signo (N) o desbordamiento (V).</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>2.2.3 Ejemplos de registros de CPU reales</h4>
+            <p>En <strong>x86-64</strong> destacan <code>RAX, RBX, RCX, RDX, RSP, RBP</code> y el puntero de instrucción <code>RIP</code>. En <strong>ARM</strong> existen bancos de registros de propósito general (como <code>R0–R15</code> o <code>X0–X30</code> en AArch64) y registros de estado.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>2.3 El ciclo de instrucción (Fetch-Decode-Execute, Segmentación, Conjunto y Direccionamiento)</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>2.3.1 Ciclo Fetch - Decode - Execute</h4>
+            <p>1) <strong>Fetch:</strong> Obtiene la instrucción apuntada por el PC e incrementa el PC. 2) <strong>Decode:</strong> Identifica la operación y los operandos. 3) <strong>Execute:</strong> Realiza el cálculo o transferencia y guarda el resultado.</p>
+          </div>
+          <div class="sub-card">
+            <h4>2.3.2 Segmentación de instrucciones</h4>
+            <p>Permite que varias instrucciones avancen por distintas etapas en paralelo. Puede sufrir <em>riesgos</em> estructurales, de datos o de control (saltos) que requieren técnicas como predicción de saltos.</p>
+          </div>
+          <div class="sub-card">
+            <h4>2.3.3 Conjunto de instrucciones (ISA)</h4>
+            <p>Define formatos de instrucción, tipos de datos y operaciones (aritméticas, lógicas, movimiento de datos, control/saltos). Se contrasta frecuentemente entre <strong>CISC</strong> (instrucciones complejas/variadas) y <strong>RISC</strong> (instrucciones simples y uniformes).</p>
+          </div>
+          <div class="sub-card">
+            <h4>2.3.4 Modos de direccionamiento</h4>
+            <p>Especifican cómo obtener el valor o dirección de un operando: <em>inmediato</em> (el dato va en la instrucción), <em>directo</em> (dirección explícita), <em>indirecto</em> (puntero en memoria), <em>por registro</em> y <em>por desplazamiento</em>.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>2.4 Casos de estudio de CPU reales</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Procesadores de escritorio y servidores (x86-64)</h4>
+            <p>Familias como Intel Core o AMD Ryzen combinan decodificación de instrucciones complejas con ejecución interna fuera de orden, múltiples unidades de ejecución, caché multinivel y extensiones vectoriales.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Procesadores móviles y embebidos (ARM)</h4>
+            <p>Arquitectura RISC enfocada en eficiencia energética, diseño modular y alto rendimiento por watt, presente en teléfonos, tablets, IoT y sistemas modernos de alto desempeño.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="paginacion-inferior">
+      <button type="button" class="btn-pagina" data-ir-unidad="unidad1">← Volver a Página 1 · Unidad 1</button>
+      <button type="button" class="btn-pagina primario" data-ir-unidad="unidad3">Ir a Página 3 · Unidad 3 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 3: UNIDAD 3 ==================== -->
+  <section id="unidad3" class="pagina-unidad" data-titulo-unidad="Unidad 3">
+    <div class="banner-unidad">
+      <div>
+        <span class="banner-tag">PÁGINA 3 DE 5 · UNIDAD 3</span>
+        <h1>Selección de Componentes para Ensamble</h1>
+        <p>Chipset, controladores de bus, E/S, interrupciones, DMA, temporización, video, almacenamiento, fuentes y ambientes de servicio.</p>
+      </div>
+      <div class="ilustracion-box">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="16" width="116" height="44" rx="8" fill="#ffffff" fill-opacity="0.94"/>
+          <text x="72" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">CPU + SOCKET + RAM</text>
+          <text x="72" y="50" text-anchor="middle" font-size="8" fill="#475569">VRM · PCIe x16 Video</text>
+
+          <rect x="150" y="16" width="116" height="44" rx="8" fill="#fef08a"/>
+          <text x="208" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#854d0e">CHIPSET</text>
+          <text x="208" y="50" text-anchor="middle" font-size="8" fill="#713f12">Buses · Interrupciones · DMA</text>
+
+          <rect x="14" y="74" width="116" height="40" rx="8" fill="#bae6fd"/>
+          <text x="72" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">NVMe / SSD / E/S</text>
+          <text x="72" y="105" text-anchor="middle" font-size="8" fill="#0c4a6e">Reloj y control</text>
+
+          <rect x="150" y="74" width="116" height="40" rx="8" fill="#fed7aa"/>
+          <text x="208" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a3412">FUENTE DE PODER</text>
+          <text x="208" y="105" text-anchor="middle" font-size="8" fill="#7c2d12">Watts + Eficiencia + Entorno</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="barra-acciones">
+      <span>Criterios técnicos para elegir y ensamblar hardware compatible.</span>
+      <button type="button" class="btn-expandir-todo">Expandir todos los temas</button>
+    </div>
+
+    <article class="tarjeta-tema abierta">
+      <button type="button" class="acordeon-btn">
+        <h3>3.1 Chipset · 3.1.1 CPU y 3.1.2 Controlador del bus</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>3.1 Chipset</h4>
+            <p>Coordina el intercambio de información entre el procesador y los subsistemas de la tarjeta madre. Determina cuántas líneas de expansión, puertos y funciones soporta el equipo.</p>
+          </div>
+          <div class="sub-card">
+            <h4>3.1.1 CPU</h4>
+            <p>Al elegir procesador se revisa compatibilidad física (socket), soporte eléctrico/térmico (TDP) de la placa madre, generación de memoria RAM compatible y versión de BIOS/UEFI.</p>
+          </div>
+          <div class="sub-card">
+            <h4>3.1.2 Controlador del bus</h4>
+            <p>Gestiona el ancho de banda y las rutas de comunicación (como carriles PCI Express) para tarjetas de expansión, almacenamiento de alta velocidad y controladores periféricos.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>3.1.3 a 3.1.5 Puertas E/S, interrupciones y DMA</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>3.1.3 Puertas de E/S</h4>
+            <p>Puertos y controladores integrados o de expansión (USB, red, audio, almacenamiento) que conectan el sistema con dispositivos externos según la necesidad del usuario.</p>
+          </div>
+          <div class="sub-card">
+            <h4>3.1.4 Controlador de interrupciones</h4>
+            <p>Organiza las solicitudes de atención de múltiples dispositivos, asigna prioridades y evita conflictos cuando ocurren eventos simultáneos.</p>
+          </div>
+          <div class="sub-card">
+            <h4>3.1.5 Controlador DMA</h4>
+            <p>Agiliza transferencias de datos entre memoria y dispositivos de E/S sin saturar el ciclo de ejecución del procesador.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>3.1.6 a 3.1.8 Temporización, control y video</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>3.1.6 Circuitos de temporización</h4>
+            <p>Generan y distribuyen pulsos de reloj estables para sincronizar el funcionamiento de los componentes y evitar errores de temporización.</p>
+          </div>
+          <div class="sub-card">
+            <h4>3.1.7 Circuitos de control</h4>
+            <p>Regulan voltajes (como los módulos reguladores de voltaje VRM), supervisan temperaturas y gestionan estados de energía del equipo.</p>
+          </div>
+          <div class="sub-card">
+            <h4>3.1.8 Controladores de video</h4>
+            <p>Permiten enviar señal gráfica a pantallas mediante gráficos integrados en la CPU/placa o mediante una tarjeta gráfica dedicada (GPU) en ranura de expansión.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>3.2 Aplicaciones, E/S, almacenamiento y fuentes</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Aplicaciones y requisitos de E/S</h4>
+            <p>El software objetivo define la prioridad de componentes: tareas de oficina requieren equilibrio y bajo costo; diseño, simulación o cómputo pesado exigen más CPU, RAM y GPU.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Almacenamiento</h4>
+            <p>Los <strong>SSD NVMe</strong> ofrecen altísimas velocidades de lectura/escritura para sistema y aplicaciones; los <strong>SSD SATA</strong> dan buen equilibrio precio/capacidad; los <strong>HDD</strong> se emplean para respaldos o grandes volúmenes a menor costo por GB.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Fuentes de poder</h4>
+            <p>Deben entregar potencia suficiente (con margen de seguridad sobre el consumo pico), voltajes estables, protecciones eléctricas y eficiencia energética adecuada.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>3.3 Ambientes de servicio</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Negocios y oficina</h4>
+            <p>Priorizan confiabilidad, bajo ruido, facilidad de soporte, seguridad de datos y eficiencia energética.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Industria</h4>
+            <p>Requieren mayor resistencia ambiental (polvo, humedad, vibraciones o rangos térmicos amplios) y disponibilidad continua.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Comercio electrónico y centros de datos</h4>
+            <p>Exigen alta disponibilidad, redundancia (fuentes, almacenamiento, red), respaldo eléctrico y refrigeración adecuada para cargas constantes.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="paginacion-inferior">
+      <button type="button" class="btn-pagina" data-ir-unidad="unidad2">← Volver a Página 2 · Unidad 2</button>
+      <button type="button" class="btn-pagina primario" data-ir-unidad="unidad4">Ir a Página 4 · Unidad 4 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 4: UNIDAD 4 ==================== -->
+  <section id="unidad4" class="pagina-unidad" data-titulo-unidad="Unidad 4">
+    <div class="banner-unidad">
+      <div>
+        <span class="banner-tag">PÁGINA 4 DE 5 · UNIDAD 4</span>
+        <h1>Procesamiento Paralelo</h1>
+        <p>Aspectos básicos, taxonomía de Flynn, computadoras secuenciales, memoria compartida y distribuida, redes de interconexión y casos de estudio.</p>
+      </div>
+      <div class="ilustracion-box">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="18" width="76" height="40" rx="8" fill="#ffffff" fill-opacity="0.94"/>
+          <text x="52" y="42" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a3412">NÚCLEO / NODO 1</text>
+
+          <rect x="102" y="18" width="76" height="40" rx="8" fill="#fef08a"/>
+          <text x="140" y="42" text-anchor="middle" font-size="10" font-weight="bold" fill="#854d0e">NÚCLEO / NODO 2</text>
+
+          <rect x="190" y="18" width="76" height="40" rx="8" fill="#bbf7d0"/>
+          <text x="228" y="42" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">NÚCLEO / NODO N</text>
+
+          <rect x="14" y="74" width="252" height="38" rx="8" fill="#e0e7ff"/>
+          <text x="140" y="91" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">MEMORIA COMPARTIDA (UMA/NUMA) O DISTRIBUIDA</text>
+          <text x="140" y="104" text-anchor="middle" font-size="8" fill="#3730a3">Taxonomía de Flynn (SISD · SIMD · MISD · MIMD) + Redes</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="barra-acciones">
+      <span>Cómo escalar el cómputo mediante múltiples unidades de procesamiento.</span>
+      <button type="button" class="btn-expandir-todo">Expandir todos los temas</button>
+    </div>
+
+    <article class="tarjeta-tema abierta">
+      <button type="button" class="acordeon-btn">
+        <h3>4.1 Aspectos básicos del procesamiento paralelo</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p>El procesamiento paralelo consiste en dividir una carga de trabajo en múltiples partes que se ejecutan de forma simultánea en distintos procesadores, núcleos o nodos para reducir el tiempo total de cómputo y abordar problemas de mayor escala.</p>
+        <div class="nota-clave"><strong>💡 Reto principal:</strong> No todo problema se divide igual de fácil; la coordinación, sincronización y comunicación entre partes afectan la ganancia real de velocidad.</div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>4.2 Tipos de paralelismo (Taxonomía de Flynn)</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p>La clasificación de Flynn organiza las arquitecturas según el flujo de instrucciones (<em>Instruction Stream</em>) y el flujo de datos (<em>Data Stream</em>):</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>SISD (Single Instruction, Single Data)</h4>
+            <p>Una sola secuencia de instrucciones opera sobre un solo flujo de datos a la vez; corresponde al modelo secuencial clásico.</p>
+          </div>
+          <div class="sub-card">
+            <h4>SIMD (Single Instruction, Multiple Data)</h4>
+            <p>Una misma instrucción se aplica simultáneamente a múltiples elementos de datos; muy útil en procesamiento vectorial, multimedia y gráficos.</p>
+          </div>
+          <div class="sub-card">
+            <h4>MISD (Multiple Instruction, Single Data)</h4>
+            <p>Varias instrucciones actúan sobre el mismo dato; se utiliza en escenarios especializados como sistemas críticos con redundancia o tolerancia a fallos.</p>
+          </div>
+          <div class="sub-card">
+            <h4>MIMD (Multiple Instruction, Multiple Data)</h4>
+            <p>Distintos procesadores ejecutan diferentes instrucciones sobre distintos datos de forma independiente; es la base de multicore y clústeres modernos.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>4.2.2 y 4.2.3 Computadoras secuenciales y direcciones de memoria</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>4.2.2 Computadoras secuenciales</h4>
+            <p>Ejecutan las instrucciones una tras otra en un orden determinado. Son sencillas de programar, pero limitadas cuando el problema requiere alto volumen de cálculos simultáneos.</p>
+          </div>
+          <div class="sub-card">
+            <h4>4.2.3 Organización de direcciones de memoria</h4>
+            <p>Determina cómo se ubican y direccionan los datos entre procesadores: ya sea mediante un espacio de direcciones compartido o espacios locales asociados a cada procesador/nodo.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>4.3 Memoria compartida</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p>En los sistemas de memoria compartida, múltiples procesadores acceden a un espacio de memoria común para intercambiar información. Requiere mecanismos de sincronización (como bloqueos/semáforos) para evitar condiciones de carrera.</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Acceso Uniforme a Memoria (UMA)</h4>
+            <p>Todos los procesadores tienen tiempos de acceso similares a la memoria compartida.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Acceso No Uniforme a Memoria (NUMA)</h4>
+            <p>El tiempo de acceso depende de la ubicación: acceder a la memoria local del propio procesador es más rápido que acceder a la memoria remota de otro.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>4.4 Memoria distribuida y redes de interconexión</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Memoria distribuida</h4>
+            <p>Cada nodo posee su propia memoria privada y no accede directamente a la memoria de otros nodos; la comunicación se realiza mediante paso de mensajes a través de la red.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Redes de interconexión</h4>
+            <p>Conectan procesadores o nodos mediante distintas topologías y enlaces de alta velocidad. Su latencia, ancho de banda y escalabilidad determinan qué tan bien colabora el sistema.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>4.5 Casos para estudio</h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Unidades de Procesamiento Gráfico (GPU)</h4>
+            <p>Cuentan con gran cantidad de núcleos orientados a operaciones paralelas masivas sobre arreglos de datos, lo que las hace ideales para gráficos, simulación e inteligencia artificial.</p>
+          </div>
+          <div class="sub-card">
+            <h4>Clústeres y sistemas paralelos de gran escala</h4>
+            <p>Combinan múltiples nodos interconectados (memoria distribuida) con procesadores multinúcleo y aceleradores (memoria compartida/híbrida) para resolver simulaciones científicas y cómputo de alto rendimiento.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="paginacion-inferior">
+      <button type="button" class="btn-pagina" data-ir-unidad="unidad3">← Volver a Página 3 · Unidad 3</button>
+      <button type="button" class="btn-pagina primario" data-ir-unidad="unidad5">Ir a Página 5 · Tareas →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PÁGINA 5: TAREAS ==================== -->
+  <section id="unidad5" class="pagina-unidad" data-titulo-unidad="Tareas">
+    <div class="banner-unidad">
+      <div>
+        <span class="banner-tag">PÁGINA 5 DE 5 · TAREAS Y PRÁCTICAS</span>
+        <h1>Tareas de Arquitectura de Cómputo</h1>
+        <p>Contenido completo de tus documentos PDF (excluyendo Clase 29 y Laboratorios), acomodado en el orden de tu lista.</p>
+      </div>
+      <div class="ilustracion-box">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="18" width="248" height="28" rx="7" fill="#ffffff" fill-opacity="0.94"/>
+          <text x="28" y="36" font-size="9.5" font-weight="bold" fill="#9d174d">1. Cotización de equipos (20 nov)</text>
+
+          <rect x="16" y="52" width="248" height="28" rx="7" fill="#fef08a"/>
+          <text x="28" y="70" font-size="9.5" font-weight="bold" fill="#854d0e">2–4. Diseño · Gamas · RAM (nov/oct)</text>
+
+          <rect x="16" y="86" width="248" height="28" rx="7" fill="#bae6fd"/>
+          <text x="28" y="104" font-size="9.5" font-weight="bold" fill="#0369a1">5–7. Prácticas 1 y 2 · Procesadores (oct)</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="barra-acciones">
+      <span>Orden de tu captura de arriba hacia abajo con el detalle de tus PDFs.</span>
+      <button type="button" class="btn-expandir-todo">Expandir todos los temas</button>
+    </div>
+
+    <!-- 1. Cotización de equipos. (20 nov) -->
+    <article class="tarjeta-tema abierta">
+      <button type="button" class="acordeon-btn">
+        <h3>Cotización de equipos. <span class="fecha-tag">Entrega: 20 nov</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>Configuración y cotización de 6 equipos de cómputo: Intel y AMD</strong> — Propuesta técnica y comparativa económica de seis configuraciones de escritorio distribuidas en tres niveles de rendimiento (dos equipos por gama; tres plataformas Intel y tres AMD), contrastando proveedores locales en Saltillo frente a tiendas en línea en México.</p>
+        <p>Montos expresados en pesos mexicanos (MXN, IVA incluido) calculados a noviembre de 2026. La columna local toma como referencia tiendas establecidas en Saltillo, Coahuila (PCDomino Saltillo, PCMaker y distribuidores autorizados con entrega inmediata); la columna en línea considera comercio electrónico nacional (Cyberpuerta, DD Tech y Amazon México, sin incluir gastos de envío).</p>
+
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Equipo y configuración base</th>
+                <th>Proveedores locales (Saltillo, Coah.)</th>
+                <th>Tiendas en Internet (México)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GAMA BAJA INTEL — Equipo 1: Intel Core i3-12100</strong><br>H610M DDR4, 16 GB DDR4-3200, SSD NVMe 512 GB, UHD 730, fuente 500 W, gabinete Micro-ATX.</td>
+                <td><strong>$8,850 MXN</strong><br>CPU $3,150 · Placa $1,790 · RAM $820 · SSD $920 · Fuente y gab. $2,170</td>
+                <td><strong>$7,620 MXN</strong><br>CPU $2,699 · Placa $1,490 · RAM $690 · SSD $760 · Fuente y gab. $1,981</td>
+              </tr>
+              <tr>
+                <td><strong>GAMA BAJA AMD — Equipo 2: AMD Ryzen 5 5600GT</strong><br>A520M, 16 GB DDR4-3600, SSD NVMe 512 GB, Radeon Vega 7, fuente 500 W 80+ Bronze, gabinete Micro-ATX.</td>
+                <td><strong>$9,240 MXN</strong><br>CPU $3,450 · Placa $1,650 · RAM $890 · SSD $920 · Fuente y gab. $2,330</td>
+                <td><strong>$7,990 MXN</strong><br>CPU $2,969 · Placa $1,380 · RAM $750 · SSD $760 · Fuente y gab. $2,131</td>
+              </tr>
+              <tr>
+                <td><strong>GAMA MEDIA INTEL — Equipo 3: Intel Core i5-14600K</strong><br>B760M DDR5, 32 GB DDR5-5600, SSD 1 TB, RTX 4060 Ti 8 GB, fuente 650 W, disipador doble torre, gabinete ATX.</td>
+                <td><strong>$27,890 MXN</strong><br>CPU $7,850 · GPU $9,690 · Placa y RAM $5,450 · SSD, enfriamiento, fte/gab. $4,900</td>
+                <td><strong>$24,550 MXN</strong><br>CPU $7,079 · GPU $8,490 · Placa y RAM $4,680 · SSD, enfriamiento, fte/gab. $4,301</td>
+              </tr>
+              <tr>
+                <td><strong>GAMA MEDIA AMD — Equipo 4: AMD Ryzen 7 7700</strong><br>B650M, 32 GB DDR5-6000, SSD 1 TB, Radeon RX 7700 XT 12 GB, fuente 750 W 80+ Gold, gabinete ATX malla.</td>
+                <td><strong>$29,450 MXN</strong><br>CPU $7,150 · GPU $11,990 · Placa y RAM $5,690 · SSD, fuente Gold y gab. $4,620</td>
+                <td><strong>$25,980 MXN</strong><br>CPU $6,199 · GPU $10,999 · Placa y RAM $4,850 · SSD, fuente Gold y gab. $3,932</td>
+              </tr>
+              <tr>
+                <td><strong>GAMA ALTA INTEL — Equipo 5: Intel Core Ultra 7 265K</strong><br>Z890 ATX, 64 GB DDR5-6400, NVMe 2 TB + SSD 2 TB, RTX 5070 Ti 16 GB, fuente 850 W Gold, AIO 360 mm, Full ATX.</td>
+                <td><strong>$61,400 MXN</strong><br>CPU $11,200 · GPU $26,800 · Placa Z890 y 64 GB RAM $12,400 · Almac., AIO 360, fte/gab. $11,000</td>
+                <td><strong>$54,890 MXN</strong><br>CPU $9,899 · GPU $23,950 · Placa Z890 y 64 GB RAM $10,950 · Almac., AIO 360, fte/gab. $10,091</td>
+              </tr>
+              <tr>
+                <td><strong>GAMA ALTA AMD — Equipo 6: AMD Ryzen 9 9900X</strong><br>X870 ATX, 64 GB DDR5-6000, NVMe PCIe 5.0 2 TB + HDD 4 TB, RX 9070 XT 16 GB, fuente 850 W Gold, AIO 360 mm, Full ATX.</td>
+                <td><strong>$63,250 MXN</strong><br>CPU $11,650 · GPU $27,900 · Placa X870 y 64 GB RAM $12,100 · Almac., AIO 360, fte/gab. $11,600</td>
+                <td><strong>$56,420 MXN</strong><br>CPU $10,299 · GPU $24,890 · Placa X870 y 64 GB RAM $10,650 · Almac., AIO 360, fte/gab. $10,581</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="nota-clave">
+          <p><strong>Diferencial de precio:</strong> Adquirir los componentes en comercios electrónicos nacionales representa un ahorro promedio del 11% al 14% frente al mostrador local, debido a costos operativos y de inventario en tienda física.</p>
+          <p><strong>Ventajas de compra local:</strong> Entrega inmediata sin tiempos de paquetería, validación física de compatibilidad y gestión directa de garantía en Saltillo sin gastos de retorno.</p>
+          <p><strong>Nota sobre envío y armado:</strong> Los precios de Internet no contemplan flete asegurado ($199 a $450 MXN por pedido) ni servicio de ensamble ($500 a $900 MXN adicionales si no se arma por cuenta propia).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Diseño de equipos (13 nov) -->
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>Diseño de equipos <span class="fecha-tag">Entrega: 13 nov</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>Configuración de 6 equipos de cómputo: Intel y AMD</strong> — Propuesta técnica de seis configuraciones de escritorio distribuidas en tres niveles de rendimiento: dos equipos por cada gama (entrada, media y alta), integrando tres plataformas Intel y tres plataformas AMD.</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Gama baja · Equipo 1: Intel Core i3-12100 (tareas administrativas y estudio)</h4>
+            <ul>
+              <li><strong>Procesador:</strong> Intel Core i3-12100, 4 núcleos / 8 hilos, frecuencia turbo hasta 4.3 GHz</li>
+              <li><strong>Tarjeta madre:</strong> H610M DDR4 (socket LGA1700)</li>
+              <li><strong>RAM:</strong> 16 GB DDR4-3200 MHz (2×8 GB en doble canal)</li>
+              <li><strong>Almacenamiento:</strong> Unidad SSD NVMe M.2 de 512 GB</li>
+              <li><strong>Video:</strong> Gráficos integrados Intel UHD Graphics 730</li>
+              <li><strong>Fuente de poder:</strong> 500 W con certificación 80+ White</li>
+              <li><strong>Enfriamiento:</strong> Disipador de fábrica Intel Laminar RM1 incluido</li>
+              <li><strong>Gabinete:</strong> Torre compacta Micro-ATX con ventilación frontal básica</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>Gama baja · Equipo 2: AMD Ryzen 5 5600GT (ofimática avanzada y multimedia)</h4>
+            <ul>
+              <li><strong>Procesador:</strong> AMD Ryzen 5 5600GT, 6 núcleos / 12 hilos, frecuencia turbo hasta 4.6 GHz</li>
+              <li><strong>Tarjeta madre:</strong> A520M (socket AM4)</li>
+              <li><strong>RAM:</strong> 16 GB DDR4-3600 MHz (2×8 GB)</li>
+              <li><strong>Almacenamiento:</strong> Unidad SSD NVMe M.2 de 512 GB</li>
+              <li><strong>Video:</strong> Gráficos integrados Radeon Vega 7 (sin GPU dedicada)</li>
+              <li><strong>Fuente de poder:</strong> 500 W con certificación 80+ Bronze</li>
+              <li><strong>Enfriamiento:</strong> Disipador AMD Wraith Stealth incluido en caja</li>
+              <li><strong>Gabinete:</strong> Micro-ATX compacto con panel lateral sólido y ventilador trasero</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>Gama media · Equipo 3: Intel Core i5-14600K (productividad exigente y juegos en 1440p)</h4>
+            <ul>
+              <li><strong>Procesador:</strong> Intel Core i5-14600K, 14 núcleos (6P+8E) / 20 hilos, hasta 5.3 GHz</li>
+              <li><strong>Tarjeta madre:</strong> B760M DDR5 (socket LGA1700)</li>
+              <li><strong>RAM:</strong> 32 GB DDR5-5600 MHz (2×16 GB)</li>
+              <li><strong>Almacenamiento:</strong> Unidad SSD NVMe PCIe 4.0 de 1 TB</li>
+              <li><strong>Video:</strong> NVIDIA GeForce RTX 4060 Ti de 8 GB GDDR6</li>
+              <li><strong>Fuente de poder:</strong> 650 W con certificación 80+ Bronze</li>
+              <li><strong>Enfriamiento:</strong> Disipador por aire de doble torre (adquirido por separado)</li>
+              <li><strong>Gabinete:</strong> Media torre ATX con panel frontal perforado y 3 ventiladores</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>Gama media · Equipo 4: AMD Ryzen 7 7700 (desarrollo de software, diseño 2D y gaming)</h4>
+            <ul>
+              <li><strong>Procesador:</strong> AMD Ryzen 7 7700, 8 núcleos / 16 hilos, frecuencia turbo hasta 5.3 GHz</li>
+              <li><strong>Tarjeta madre:</strong> B650M (socket AM5)</li>
+              <li><strong>RAM:</strong> 32 GB DDR5-6000 MHz (2×16 GB, perfil AMD EXPO)</li>
+              <li><strong>Almacenamiento:</strong> Unidad SSD NVMe PCIe 4.0 de 1 TB</li>
+              <li><strong>Video:</strong> AMD Radeon RX 7700 XT de 12 GB GDDR6</li>
+              <li><strong>Fuente de poder:</strong> 750 W con certificación 80+ Gold</li>
+              <li><strong>Enfriamiento:</strong> Disipador AMD Wraith Prism incluido o torre simple</li>
+              <li><strong>Gabinete:</strong> Media torre ATX con malla frontal de alto flujo de aire</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>Gama alta · Equipo 5: Intel Core Ultra 7 265K (modelado 3D, compilación e IA local)</h4>
+            <ul>
+              <li><strong>Procesador:</strong> Intel Core Ultra 7 265K, 20 núcleos (8P+12E) / 20 hilos, hasta 5.5 GHz</li>
+              <li><strong>Tarjeta madre:</strong> Z890 ATX (socket LGA1851)</li>
+              <li><strong>RAM:</strong> 64 GB DDR5-6400 MHz (2×32 GB)</li>
+              <li><strong>Almacenamiento:</strong> SSD NVMe PCIe 4.0 de 2 TB para sistema + SSD SATA de 2 TB secundario</li>
+              <li><strong>Video:</strong> NVIDIA GeForce RTX 5070 Ti de 16 GB GDDR7</li>
+              <li><strong>Fuente de poder:</strong> 850 W modular con certificación 80+ Gold (ATX 3.1)</li>
+              <li><strong>Enfriamiento:</strong> Sistema de refrigeración líquida AIO de 360 mm</li>
+              <li><strong>Gabinete:</strong> Torre completa ATX con soporte superior para radiador de 360 mm</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>Gama alta · Equipo 6: AMD Ryzen 9 9900X (edición de video 4K, renderizado y simulación)</h4>
+            <ul>
+              <li><strong>Procesador:</strong> AMD Ryzen 9 9900X, 12 núcleos / 24 hilos, frecuencia turbo hasta 5.6 GHz</li>
+              <li><strong>Tarjeta madre:</strong> X870 ATX (socket AM5)</li>
+              <li><strong>RAM:</strong> 64 GB DDR5-6000 MHz (2×32 GB)</li>
+              <li><strong>Almacenamiento:</strong> SSD NVMe PCIe 5.0 de 2 TB + disco duro HDD de 4 TB para respaldo</li>
+              <li><strong>Video:</strong> AMD Radeon RX 9070 XT de 16 GB GDDR6</li>
+              <li><strong>Fuente de poder:</strong> 850 W modular con certificación 80+ Gold</li>
+              <li><strong>Enfriamiento:</strong> Sistema de refrigeración líquida AIO de 360 mm</li>
+              <li><strong>Gabinete:</strong> Torre completa ATX con filtros antipolvo y flujo optimizado</li>
+            </ul>
+          </div>
+        </div>
+        <div class="nota-clave">
+          <p><strong>Notas de compatibilidad y ensamble:</strong></p>
+          <ul>
+            <li>Los procesadores Intel Core de 12.ª y 14.ª generación emplean el socket LGA1700; la placa H610M seleccionada soporta memoria DDR4, mientras que la B760M DDR5 requiere módulos DDR5.</li>
+            <li>La plataforma Intel Core Ultra serie 200 (265K) utiliza el socket LGA1851 y es compatible únicamente con memoria DDR5.</li>
+            <li>El procesador AMD Ryzen 5 5600GT (socket AM4) integra gráficos Radeon Vega, eliminando la necesidad de tarjeta de video dedicada en la gama de entrada.</li>
+            <li>Los modelos Ryzen 7000 y Ryzen 9000 operan sobre socket AM5 con soporte exclusivo para DDR5; los modelos con terminación K (Intel) y X (AMD) no incluyen disipador de fábrica.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Gamas de equipos de computo. (23 oct) -->
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>Gamas de equipos de computo. <span class="fecha-tag">Entrega: 23 oct</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>Las Gamas de los Equipos de Cómputo</strong> — Para este trabajo investigué cómo se dividen las computadoras según qué tan potentes son y para qué sirven. No es lo mismo una compu para pura tarea de Word que una nave espacial para jugar en ultra o editar videos pesados. Aquí te va la clasificación.</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1. Gama Baja (Gama de Entrada)</h4>
+            <p>Son las compus más baratas y sencillas que te puedes encontrar. Te sirven para salir del apuro, pero si les pides mucho, se empiezan a trabar. <strong>Procesador:</strong> Intel Celeron, Pentium o un Core i3 viejito (o AMD Ryzen 3 básico). <strong>RAM y Disco:</strong> De 4 a 8 GB de RAM y un SSD chiquito (o disco duro lento). <strong>¿Para qué alcanza?:</strong> Para hacer tareas de la escuela, meterte a internet, ver videos de YouTube, usar Word/Excel y mandar correos. No les pidas más.</p>
+          </div>
+          <div class="sub-card">
+            <h4>2. Gama Media (La estándar / La que todos compran)</h4>
+            <p>Es el punto medio perfecto entre precio y rendimiento. La gran mayoría de los estudiantes y gente de oficina usan una de estas porque jalan chido sin gastar una millonada. <strong>Procesador:</strong> Intel Core i5 o AMD Ryzen 5. <strong>RAM y Disco:</strong> 16 GB de RAM (lo ideal hoy en día) y un SSD de 512 GB. <strong>¿Para qué alcanza?:</strong> Para abrir mil pestañas en el Chrome sin que explote, programar un rato, editar fotos o videos ligeros en Premiere y echarte unos juegos casuales o eSports (como Valorant o Fortnite con gráficos medios).</p>
+          </div>
+          <div class="sub-card">
+            <h4>3. Gama Alta (Para creadores y gamers pesados)</h4>
+            <p>Equipos caros y potentes pensados para gente que trabaja con programas bien pesados o para gamers que quieren todo al máximo. <strong>Procesador:</strong> Intel Core i7 / i9 o AMD Ryzen 7/9. <strong>RAM y Disco:</strong> De 32 a 64 GB de RAM y buen espacio en SSD NVMe rapidísimo. <strong>¿Para qué alcanza?:</strong> Para editar video en 4K sin trabas, renderizar en 3D, usar modelado CAD pesado y jugar cualquier videojuego AAA con los gráficos a tope y sin lag.</p>
+          </div>
+          <div class="sub-card">
+            <h4>4. Gama Ultra / Entusiasta (Workstations y monstruos)</h4>
+            <p>Ya son equipos exagerados, casi de servidor o para estudios profesionales de animación e inteligencia artificial. Cuestan una fortuna. <strong>Procesador:</strong> Intel Xeon o AMD Ryzen Threadripper. <strong>RAM:</strong> 64 GB, 128 GB o más. <strong>¿Para qué alcanza?:</strong> Para servidores, supercomputación, estaciones de trabajo de ingenieros aeroespaciales o animadores de Hollywood. Nadie normal se compra una de estas para ver Netflix.</p>
+          </div>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Gama</th>
+                <th>Procesador común</th>
+                <th>RAM</th>
+                <th>Uso principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Baja</strong></td><td>Celeron / Core i3</td><td>4-8 GB</td><td>Tareas, YouTube, oficina ligera.</td></tr>
+              <tr><td><strong>Media</strong></td><td>Core i5 / Ryzen 5</td><td>16 GB</td><td>Multitarea, escuela, gaming casual.</td></tr>
+              <tr><td><strong>Alta</strong></td><td>Core i7/i9 / Ryzen 7/9</td><td>32-64 GB</td><td>Edición pesada, modelado, gaming pro.</td></tr>
+              <tr><td><strong>Ultra</strong></td><td>Xeon / Threadripper</td><td>64+ GB</td><td>Servidores, IA, animación de estudio.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nota-clave"><strong>Conclusión:</strong> En conclusión, elegir una compu depende totalmente de para qué la vayas a usar y cuánto traigas en la cartera. Si solo es para la escuela con la gama media te sobra, pero si ya te vas a meter a carreras de diseño o programación pesada, sí o sí necesitas algo más pro.</div>
+      </div>
+    </article>
+
+    <!-- 4. Memorias Ram (23 oct) -->
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>Memorias Ram <span class="fecha-tag">Entrega: 23 oct</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>Evolución y Tipos de Memoria RAM (Desde DDR3)</strong> — La memoria de acceso aleatorio (RAM) es un componente fundamental en la arquitectura de computadoras. A partir del estándar DDR3, la industria ha evolucionado significativamente para ofrecer mayor ancho de banda, menor consumo energético y mayores capacidades por módulo.</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>1. Memoria DDR3 (Double Data Rate 3)</h4>
+            <p>Introducida en 2007, supuso una gran mejora en eficiencia energética y velocidad de transferencia en comparación con DDR2. <strong>Voltaje estándar:</strong> 1.5 V (DDR3L a 1.35 V y DDR3U a 1.25 V). <strong>Velocidades típicas:</strong> 800 MT/s hasta 2133 MT/s. <strong>Arquitectura:</strong> Prefetch buffer de 8 bits (8 palabras de datos por ciclo de reloj). <strong>Uso histórico:</strong> Intel Core de 1.ª a 4.ª generación y AMD FX / Phenom II.</p>
+          </div>
+          <div class="sub-card">
+            <h4>2. Memoria DDR4</h4>
+            <p>Lanzada comercialmente en 2014, optimizó el rendimiento con voltaje reducido y frecuencias superiores. <strong>Voltaje estándar:</strong> 1.2 V. <strong>Velocidades típicas:</strong> 2133 MT/s hasta más de 5000 MT/s en módulos de alto rendimiento (overclocking). <strong>Capacidad:</strong> Hasta 64 GB por UDIMM en configuraciones de consumo. <strong>Uso actual:</strong> Estándar muy extendido, compatible con Intel (Skylake hasta Alder Lake) y AMD (Ryzen 1000 a 5000).</p>
+          </div>
+          <div class="sub-card">
+            <h4>3. Memoria DDR5</h4>
+            <p>Estándar más reciente para escritorio y servidores de alta gama, introducido a finales de 2021. <strong>Voltaje estándar:</strong> 1.1 V en el módulo, trasladando el circuito de administración de energía (PMIC) a la tarjeta de memoria. <strong>Velocidades:</strong> Inicia en 4800 MT/s y supera fácilmente los 8000+ MT/s. <strong>Arquitectura de canales:</strong> Divide el bus de 64 bits en dos canales independientes de 32 bits.</p>
+          </div>
+          <div class="sub-card">
+            <h4>4. Variantes Especializadas (LPDDR)</h4>
+            <p>Para dispositivos móviles, portátiles delgadas y ultraportátiles: <strong>LPDDR3</strong> (bajo consumo, ~2013-2015), <strong>LPDDR4 / LPDDR4X</strong> (mejor rendimiento energético, popular en móviles y laptops compactas) y <strong>LPDDR5 / LPDDR5X</strong> (velocidades extremas y eficiencia para IA móvil).</p>
+          </div>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Estándar</th>
+                <th>Año de Lanzamiento</th>
+                <th>Voltaje</th>
+                <th>Velocidades (MT/s)</th>
+                <th>Prefetch Buffer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>DDR3</strong></td><td>2007</td><td>1.5 V / 1.35 V</td><td>800-2133</td><td>8n</td></tr>
+              <tr><td><strong>DDR4</strong></td><td>2014</td><td>1.2 V</td><td>2133-5333+</td><td>8n (con Bank Group)</td></tr>
+              <tr><td><strong>DDR5</strong></td><td>2021</td><td>1.1 V</td><td>4800-8400+</td><td>16n</td></tr>
+              <tr><td><strong>LPDDR4</strong></td><td>2014</td><td>1.1 V / 1.05 V</td><td>3200-4266</td><td>16n</td></tr>
+              <tr><td><strong>LPDDR5</strong></td><td>2019</td><td>1.05 V / 0.5 V</td><td>5500-8533</td><td>16n</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nota-clave"><strong>Conclusión:</strong> La transición desde DDR3 hasta DDR5 representa una evolución continua orientada a romper cuellos de botella en el procesamiento de datos. Mientras DDR3 y DDR4 basaron su éxito en la estabilidad y costo-eficiencia, DDR5 revoluciona la arquitectura interna con canales duales de 32 bits y gestión de energía integrada, respondiendo a las demandas de los sistemas modernos de procesamiento masivo e inteligencia artificial.</div>
+      </div>
+    </article>
+
+    <!-- 5. Reporte practica 1 (16 oct) -->
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>Reporte practica 1 <span class="fecha-tag">Entrega: 16 oct</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>Reporte de Hardware y Análisis de CPU — Instituto Tecnológico de Saltillo | Ingeniería en Sistemas</strong></p>
+        <p><strong>Característica Técnica de Procesadores Analizados en Laboratorio:</strong> Especificaciones técnicas de los tres procesadores analizados en las prácticas de arquitectura de computadoras y hardware:</p>
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Intel Pentium Dual-Core E2140</th>
+                <th>Intel Celeron D 336</th>
+                <th>Intel Celeron D 352</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Núcleos/Hilos</strong></td><td>2 núcleos / 2 hilos</td><td>1 núcleo / 1 hilo</td><td>1 núcleo / 1 hilo</td></tr>
+              <tr><td><strong>Frecuencia de reloj</strong></td><td>1.60 GHz</td><td>2.80 GHz</td><td>3.20 GHz</td></tr>
+              <tr><td><strong>Caché L2</strong></td><td>1 MB</td><td>256 KB</td><td>512 KB</td></tr>
+              <tr><td><strong>Bus Frontal (FSB)</strong></td><td>800 MT/s</td><td>533 MT/s</td><td>533 MT/s (133 MHz)</td></tr>
+              <tr><td><strong>Socket</strong></td><td>LGA 775</td><td>LGA 775</td><td>LGA 775</td></tr>
+              <tr><td><strong>Proceso de fabricación</strong></td><td>65 nm</td><td>90 nm</td><td>65 nm</td></tr>
+              <tr><td><strong>Consumo (TDP)</strong></td><td>65 W</td><td>84 W</td><td>84 W / 65 W</td></tr>
+              <tr><td><strong>Arquitectura</strong></td><td>Intel Core (Allendale)</td><td>Intel NetBurst (Prescott)</td><td>Intel NetBurst (Cedar Mill)</td></tr>
+              <tr><td><strong>Gráficos integrados</strong></td><td>No</td><td>No</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="galeria-fotos">
+          <figure class="foto-card">
+            <img src="img/ssd-wd-green.jpg" alt="SSD Western Digital Green 1TB SATA 2.5" />
+            <figcaption>SSD WD Green 1TB SATA 2.5" (Figuras 1–3)</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/ram-modulo.jpg" alt="Módulo de Memoria RAM" />
+            <figcaption>Módulo de Memoria RAM / DDR4 (Figuras 4 y 10)</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/disipador-cpu.jpg" alt="Disipador y ventilador de CPU" />
+            <figcaption>Disipador y ventilador con pasta térmica (Figura 5)</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/chasis-hp.jpg" alt="Chasis HP en laboratorio" />
+            <figcaption>Chasis HP y cableado en laboratorio (Figuras 6–9 y 14)</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/placa-foxconn.jpg" alt="Tarjeta madre Foxconn LGA 775" />
+            <figcaption>Tarjeta madre Foxconn LGA 775 (Figuras 11 y 15)</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/placa-rc410m.jpg" alt="Tarjeta madre RC410-M y ECS" />
+            <figcaption>Tarjetas madre RC410-M / ECS P4M890T-M (Figuras 12–13)</figcaption>
+          </figure>
+        </div>
+
+        <div class="nota-clave">
+          <p><strong>Evidencias Fotográficas de Componentes y Equipos de Hardware (registradas en el PDF):</strong></p>
+          <ul>
+            <li><strong>Figuras 1–3:</strong> SSD Western Digital Green 1TB SATA 2.5" (Etiqueta, vista frontal y en mano).</li>
+            <li><strong>Figuras 4 y 10:</strong> Módulo de Memoria RAM (vista posterior) y Memoria RAM Samsung 16GB DDR4 (etiqueta y circuitos).</li>
+            <li><strong>Figuras 5–9 y 14:</strong> Disipador de calor y ventilador de CPU con pasta térmica; chasis de computadora de escritorio HP (vista interior, banco de pruebas, cableado interno, fuente de poder, ranuras de expansión y chasis HP Mini Tower).</li>
+            <li><strong>Figuras 11–13, 15 y 16:</strong> Tarjeta madre Foxconn adicional con socket LGA 775, Tarjeta madre ECS P4M890T-M (ranuras DDR2 y PCI Express), Tarjeta madre RC410-M en banco de pruebas con procesador Celeron, Tarjeta madre Foxconn N1996/LX-3140 Ver 5.0 y componente adicional analizado en laboratorio.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Reporte practica 2 (16 oct) -->
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>Reporte practica 2 <span class="fecha-tag">Entrega: 16 oct</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>GALERÍA DE COMPONENTES Y REGISTRO TÉCNICO</strong> — Evidencia fotográfica de laboratorio y matriz comparativa (Reporte de Laboratorio de Hardware).</p>
+        <p><strong>Evidencias registradas:</strong> Intel Celeron D 352 (Vista Superior), Matriz de Contactos LGA 775 (Inferior), Procesador Intel Xeon, Zócalo de Conexión en Placa Base y Tarjeta Madre RC410-M REV: 1.03.</p>
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Característica (Tarjeta Madre Foxconn LGA 775)</th>
+                <th>Pentium Dual Core E2140</th>
+                <th>Celeron D 336</th>
+                <th>Celeron D 352</th>
+                <th>Intel Xeon</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Núcleos / Hilos</strong></td><td>2 / 2</td><td>1 / 1</td><td>1 / 1</td><td>2 / 2</td></tr>
+              <tr><td><strong>Frecuencia / Máxima</strong></td><td>1.60 GHz</td><td>2.80 GHz</td><td>3.20 GHz</td><td>2.80–3.80 GHz</td></tr>
+              <tr><td><strong>Caché L2</strong></td><td>1 MB</td><td>256 KB</td><td>512 KB</td><td>1 MB–2 MB</td></tr>
+              <tr><td><strong>Bus Frontal (FSB)</strong></td><td>800 MT/s</td><td>533 MT/s</td><td>533 MT/s</td><td>800 MT/s</td></tr>
+              <tr><td><strong>Socket</strong></td><td>LGA 775</td><td>LGA 775</td><td>LGA 775</td><td>LGA 604</td></tr>
+              <tr><td><strong>Proceso de Fab.</strong></td><td>65 nm</td><td>90 nm</td><td>65 nm</td><td>90 nm</td></tr>
+              <tr><td><strong>Consumo Térmico</strong></td><td>65 W</td><td>84 W</td><td>65 W</td><td>60 W–103 W</td></tr>
+              <tr><td><strong>Uso Original</strong></td><td>PC Escritorio</td><td>PC de Escritorio</td><td>PC Escritorio</td><td>Servidores / Estación</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="galeria-fotos">
+          <figure class="foto-card">
+            <img src="img/celeron-lga775.jpg" alt="Intel Celeron D 352 y contactos LGA 775" />
+            <figcaption>Intel Celeron D 352 y matriz de contactos LGA 775</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/intel-xeon.jpg" alt="Procesador Intel Xeon y zócalo" />
+            <figcaption>Procesador Intel Xeon y zócalo en placa base</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/placa-rc410m.jpg" alt="Tarjeta Madre RC410-M REV 1.03" />
+            <figcaption>Tarjeta Madre RC410-M REV: 1.03</figcaption>
+          </figure>
+          <figure class="foto-card">
+            <img src="img/placa-foxconn.jpg" alt="Tarjeta Madre Foxconn LGA 775" />
+            <figcaption>Tarjeta Madre Foxconn (LGA 775)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7. Investigacion de procesadores. (2 oct) -->
+    <article class="tarjeta-tema">
+      <button type="button" class="acordeon-btn">
+        <h3>Investigacion de procesadores. <span class="fecha-tag">Entrega: 2 oct</span></h3>
+        <span class="icono-mas">+</span>
+      </button>
+      <div class="acordeon-cuerpo">
+        <p><strong>Informe Técnico: Investigación y Selección de CPU</strong> — Práctica de Diseño de Equipos de Cómputo | Recopilación de 20 Procesadores (Intel y AMD).</p>
+        <div class="grid-subtemas">
+          <div class="sub-card">
+            <h4>Parte 1: Investigación de 10 Procesadores Intel</h4>
+            <ul>
+              <li><strong>1. Intel Core i3-12100 (Gama Baja/Entrada):</strong> Arquitectura Alder Lake, 4 núcleos, ideal para oficinas.</li>
+              <li><strong>2. Intel Core i3-14100 (Gama Baja/Entrada):</strong> Evolución en socket LGA1700 con mayor frecuencia de reloj.</li>
+              <li><strong>3. Intel Core i5-12400 (Gama Media):</strong> Referente clásico de 6 núcleos con gran eficiencia energética.</li>
+              <li><strong>4. Intel Core i5-13400 (Gama Media):</strong> Introduce arquitectura híbrida en la gama media.</li>
+              <li><strong>5. Intel Core i5-14600K (Gama Media-Alta):</strong> Excelente para gaming a altas tasas de cuadros y multitarea.</li>
+              <li><strong>6. Intel Core Ultra 5 245K (Gama Media-Alta / Arrow Lake):</strong> Eficiencia y capacidades de IA locales.</li>
+              <li><strong>7. Intel Core i7-13700K (Gama Alta):</strong> Potente con 16 núcleos para creadores de contenido.</li>
+              <li><strong>8. Intel Core i7-14700K (Gama Alta):</strong> Ampliación de núcleos e hilos ideal para estaciones de trabajo.</li>
+              <li><strong>9. Intel Core Ultra 7 265K (Gama Alta / Arrow Lake):</strong> Alto rendimiento multinúcleo y unidad NPU.</li>
+              <li><strong>10. Intel Core i9-14900K (Gama Entusiasta):</strong> Insignia para juegos exigentes y renderizado pesado.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h4>Parte 2: Investigación de 10 Procesadores AMD</h4>
+            <ul>
+              <li><strong>1. AMD Ryzen 3 3200G (Gama Baja/Entrada):</strong> Económico con gráficos Vega integrados.</li>
+              <li><strong>2. AMD Ryzen 3 4100 (Gama Baja/Entrada):</strong> Opción accesible de 4 núcleos (Zen 2).</li>
+              <li><strong>3. AMD Ryzen 5 5600G (Gama Media):</strong> Excelente APU con gráficos integrados para títulos ligeros.</li>
+              <li><strong>4. AMD Ryzen 5 7600X (Gama Media / AM5):</strong> Salto a plataforma DDR5 y gran desempeño.</li>
+              <li><strong>5. AMD Ryzen 5 9600X (Gama Media / Zen 5):</strong> Eficiencia energética y rendimiento por vatio.</li>
+              <li><strong>6. AMD Ryzen 7 5700X (Gama Media-Alta):</strong> Solución económica de 8 núcleos en plataforma AM4.</li>
+              <li><strong>7. AMD Ryzen 7 7800X3D (Gama Alta / Gaming):</strong> Rey indiscutible en videojuegos con caché 3D.</li>
+              <li><strong>8. AMD Ryzen 7 8700G (Gama Alta con IA):</strong> Integra NPU dedicada para inteligencia artificial.</li>
+              <li><strong>9. AMD Ryzen 9 7950X (Gama Entusiasta):</strong> 16 núcleos orientados a estaciones de trabajo.</li>
+              <li><strong>10. AMD Ryzen 9 9950X (Gama Entusiasta / Zen 5):</strong> Máxima potencia para simulaciones y render.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Parte 3 · Selección Intel · Gama</th>
+                <th>Procesador</th>
+                <th>Justificación para el Diseño</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Gama Baja / Entrada</strong></td><td>Intel Core i3-14100</td><td>Ideal para equipos de oficina o puntos de venta económicos y rápidos.</td></tr>
+              <tr><td><strong>Gama Media / Estándar</strong></td><td>Intel Core i5-14600K</td><td>Punto de equilibrio para gaming y multitarea sin cuello de botella.</td></tr>
+              <tr><td><strong>Gama Alta / Entusiasta</strong></td><td>Intel Core Ultra 7 265K</td><td>Arquitectura moderna con NPU para IA y estaciones de ingeniería.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th>Parte 3 · Selección AMD · Gama</th>
+                <th>Procesador</th>
+                <th>Justificación para el Diseño</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Gama Baja / Entrada</strong></td><td>AMD Ryzen 5 5600G</td><td>Rentable y funcional sin tarjeta dedicada gracias a sus gráficos Radeon.</td></tr>
+              <tr><td><strong>Gama Media / Estándar</strong></td><td>AMD Ryzen 5 7600X</td><td>Introduce plataforma AM5 (DDR5) con excelente base de actualización.</td></tr>
+              <tr><td><strong>Gama Alta / Entusiasta</strong></td><td>AMD Ryzen 9 9950X</td><td>Ideal para cargas pesadas, simulaciones y renderizado 3D masivo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <div class="paginacion-inferior">
+      <button type="button" class="btn-pagina" data-ir-unidad="unidad4">← Volver a Página 4 · Unidad 4</button>
+      <button type="button" class="btn-pagina primario" data-ir-unidad="unidad1">Volver al inicio (Página 1) ↺</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
